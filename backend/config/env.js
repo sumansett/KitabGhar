@@ -10,7 +10,7 @@ dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 export const uploadsDir = path.resolve(__dirname, '../uploads');
 
 const parseOrigins = (val = '') =>
-  val.split(',').map((s) => s.trim()).filter(Boolean);
+  val.split(',').map((s) => s.trim().replace(/\/+$/, '')).filter(Boolean);
 
 const nodeEnv = process.env.NODE_ENV || 'development';
 const jwtSecret = process.env.JWT_SECRET || 'dev_secret_change_me';

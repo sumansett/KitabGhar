@@ -17,7 +17,7 @@ api.interceptors.request.use((config) => {
 export const errMsg = (e) => {
   if (e?.response?.data?.message) return e.response.data.message;
   if (!e?.response && e?.message === 'Network Error') {
-    return `Cannot reach the backend server (${API_URL}). Make sure the backend is running.`;
+    return `Cannot reach the backend server (${API_URL}). Make sure the backend is running and allows this site in CLIENT_URL.`;
   }
   return e?.message || 'Something went wrong';
 };

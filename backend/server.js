@@ -20,8 +20,29 @@ const allowedOrigins = new Set(
     : [...baseOrigins, ...baseOrigins.map((u) => u.replace('://localhost', '://127.0.0.1'))]
 );
 
+const originAllowed = (origin) => {
+  const clean = origin.replace(/\/+$/, '');
+  if (allowedOrigins.has(clean)) return true;
+  for (const entry of allowedOrigins) {
+    if (entry.includes('*')) {
+      const rx = new RegExp('^' + entry.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') + '$');
+      if (rx.test(clean)) return true;
+    }
+  }
+  return false;
+};
+
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
-app.use(cors({ origin: [...allowedOrigins], credentials: true }));
+app.use(
+  cors({
+    origin(origin, cb) {
+      if (!origin || originAllowed(origin)) return cb(null, true);
+      console.warn(`CORS blocked origin: ${origin}`);
+      return cb(null, false);
+    },
+    credentials: true,
+  })
+);
 app.use(express.json({ limit: '5mb' }));
 app.use(express.urlencoded({ extended: true }));
 app.use(morgan(env.nodeEnv === 'production' ? 'combined' : 'dev'));
