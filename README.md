@@ -4,9 +4,11 @@ A MERN-stack (MongoDB, Express, React, Node.js) platform to browse, buy, read an
 built from the project SRS. Light, paper-inspired design made for readers.
 
 # Important Links:
-1.Author & Reader Panel : https://kitabghar-frontend-peach.vercel.app
-2.Admin Panel : https://kitab-ghar-virid.vercel.app
-3.Backend : https://kitabghar-backend-wfli.onrender.com/
+1.**Author & Reader Panel** : https://kitabghar-frontend-peach.vercel.app
+
+2.**Admin Panel** : https://kitab-ghar-virid.vercel.app
+
+3.**Backend** : https://kitabghar-backend-wfli.onrender.com/
 
 ```
 kitabghar/
