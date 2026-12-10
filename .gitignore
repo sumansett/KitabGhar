@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local
+!.env.example
+*.log
+backend/uploads/books/*
+backend/uploads/covers/*
+!backend/uploads/books/.gitkeep
+!backend/uploads/covers/.gitkeep
+.DS_Store
