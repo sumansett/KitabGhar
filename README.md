@@ -26,7 +26,7 @@ Prefer separate terminals? `cd backend && npm run dev`, `cd frontend && npm run 
 ## 3. Demo logins (created by the seed script)
 | Role   | Where                  | Email                    | Password     |
 |--------|------------------------|--------------------------|--------------|
-| Admin  | http://localhost:5174  | admin@kitabghar.com      | Admin@12345  |
+| Admin  | http://localhost:5174  | admin@kitabghar.com      | admin@123  |
 | Reader | http://localhost:5173  | reader@kitabghar.com     | Reader@123   |
 | Author | http://localhost:5173  | meera@kitabghar.com      | Author@123   |
 
