@@ -111,7 +111,6 @@ export default function HomePage() {
         {!loading && !fresh.length && (
           <div className="empty">
             <h3>No books yet</h3>
-            <p className="muted">Run <code>npm run seed</code> in the backend folder to add demo books.</p>
           </div>
         )}
 

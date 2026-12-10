@@ -133,6 +133,7 @@ img { max-width: 100%; }
 .cta { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; background: linear-gradient(120deg, var(--primary-soft), #f7ead4); border-radius: 22px; padding: 34px 36px; margin: 60px 0 10px; }
 .cta p { margin: 0; color: var(--ink-soft); }
 .empty { text-align: center; background: var(--surface); border: 1.5px dashed var(--line); border-radius: var(--radius); padding: 44px 20px; margin: 20px 0; }
+.empty h3:only-child { margin-bottom: 0; }
 .empty-inline { display: inline-flex; align-items: center; gap: 8px; margin: 0; }
 
 /* ---------- Book card & cover ---------- */
