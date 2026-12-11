@@ -124,14 +124,14 @@ img { max-width: 100%; }
   font-size: clamp(2rem, 4.1vw, 2.85rem);
   line-height: 1.18;
   letter-spacing: -0.02em;
-  color: #4a2818;
+  color: #6b452c;
 }
 .hero-story {
-  color: #7d5235;
+  color: #965b31;
   font-weight: 700;
 }
 .hero-anywhere {
-  color: #a67a2a;
+  color: #b5822a;
   font-weight: 700;
 }
 .hero p { font-family: var(--summary); color: var(--ink-soft); font-size: 1.08rem; max-width: 52ch; }
