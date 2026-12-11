@@ -84,9 +84,29 @@ export default function HomePage() {
               </p>
             )}
           </div>
-          <div className="hero-art">
-            <div className="hero-frame">
-              <img src="/hero-books.jpg" alt="Sunlit desk with an open book, stacked books, tea mug, and e-reader" />
+          <div className="hero-art" aria-hidden="true">
+            <div className="hero-stage">
+              <div className="hero-arch" />
+              <div className="hero-sun" />
+              <div className="hero-book hb-back">
+                <span className="hb-frame" />
+              </div>
+              <div className="hero-book hb-main">
+                <span className="hb-spine" />
+                <span className="hb-frame" />
+                <svg className="hb-emblem" viewBox="0 0 64 64" fill="none">
+                  <circle cx="32" cy="32" r="22" stroke="currentColor" strokeWidth="1.5" strokeOpacity=".55" />
+                  <path d="M18 23h10a4 4 0 0 1 4 4v16a3 3 0 0 0-3-3H18V23Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+                  <path d="M46 23H36a4 4 0 0 0-4 4v16a3 3 0 0 1 3-3h11V23Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+                </svg>
+                <span className="hb-ribbon" />
+              </div>
+              <div className="hero-book hb-page">
+                <span className="hb-notch" />
+                <span className="hb-lines">
+                  <i /><i /><i /><i className="short" />
+                </span>
+              </div>
             </div>
           </div>
         </div>
