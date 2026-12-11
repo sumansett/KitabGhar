@@ -162,7 +162,7 @@ img { max-width: 100%; }
   cursor: pointer;
   outline: none;
   transform-style: preserve-3d;
-  transition: transform .7s cubic-bezier(.22, 1, .36, 1);
+  transition: transform .55s cubic-bezier(.22, 1, .36, 1);
 }
 .hero-book-3d.open {
   transform: translateX(48%);
@@ -224,7 +224,7 @@ img { max-width: 100%; }
   transform-origin: left center;
   transform-style: preserve-3d;
   transform: translateZ(8px) rotateY(0deg);
-  transition: transform .7s cubic-bezier(.22, 1, .36, 1);
+  transition: transform .55s cubic-bezier(.22, 1, .36, 1);
 }
 .bk-cover-front,
 .bk-cover-inside {
