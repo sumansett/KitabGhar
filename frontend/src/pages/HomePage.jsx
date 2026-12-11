@@ -88,7 +88,10 @@ export default function HomePage() {
             <div className="hero-stage">
               <div className="hero-arch" />
               <div className="hero-sun" />
-              <div className="hero-book hb-back">
+              <div className="hero-book hb-left">
+                <span className="hb-frame" />
+              </div>
+              <div className="hero-book hb-right">
                 <span className="hb-frame" />
               </div>
               <div className="hero-book hb-main">
@@ -100,12 +103,6 @@ export default function HomePage() {
                   <path d="M46 23H36a4 4 0 0 0-4 4v16a3 3 0 0 1 3-3h11V23Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
                 </svg>
                 <span className="hb-ribbon" />
-              </div>
-              <div className="hero-book hb-page">
-                <span className="hb-notch" />
-                <span className="hb-lines">
-                  <i /><i /><i /><i className="short" />
-                </span>
               </div>
             </div>
           </div>
