@@ -20,7 +20,10 @@ export default function AdminLayout() {
   return (
     <div className="shell">
       <aside className={`sidebar ${open ? 'open' : ''}`}>
-        <div className="side-brand"><BookOpen size={20} /> KitabGhar <em>Admin</em></div>
+        <div className="side-brand">
+          <span className="brand-mark"><BookOpen size={18} /></span>
+          <span className="brand-text">Kitab<em>Ghar</em></span>
+        </div>
         <nav onClick={() => setOpen(false)}>
           {NAV.map(([to, Icon, label, end]) => (
             <NavLink key={to} to={to} end={end || to === '/books'} className={({ isActive }) => (isActive ? 'active' : '')}>
@@ -40,7 +43,10 @@ export default function AdminLayout() {
       <div className="content">
         <header className="topbar">
           <button className="menu-btn" onClick={() => setOpen(true)} aria-label="Open menu"><Menu size={20} /></button>
-          <span className="topbar-brand"><BookOpen size={17} /> KitabGhar <em>Admin</em></span>
+          <span className="topbar-brand">
+            <span className="brand-mark sm"><BookOpen size={16} /></span>
+            <span className="brand-text">Kitab<em>Ghar</em></span>
+          </span>
         </header>
         <main className="main"><Outlet /></main>
       </div>
