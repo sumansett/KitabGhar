@@ -52,7 +52,7 @@ export default function Navbar() {
         </nav>
 
         <form className={`nav-search ${open ? 'open' : ''}`} onSubmit={submit} role="search">
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search title, author, topic…" aria-label="Search books" />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search books, authors, genres" aria-label="Search books" />
         </form>
 
         <div className={`nav-actions ${open ? 'open' : ''}`}>

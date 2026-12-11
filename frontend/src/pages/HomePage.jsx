@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { Search } from 'lucide-react';
 import api, { errMsg } from '../api/client.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
@@ -73,7 +74,8 @@ export default function HomePage() {
                 navigate(`/browse?search=${encodeURIComponent(q)}`);
               }}
             >
-              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Try “mystery”, “recipes”, “poetry”…" aria-label="Search books" />
+              <Search size={18} className="hero-search-icon" aria-hidden="true" />
+              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search by book title, author, or genre" aria-label="Search books" />
               <button className="btn btn-primary">Search</button>
             </form>
             {!user && (
