@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 780">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4e3026"/>
+      <stop offset="38%" stop-color="#9e5e3c"/>
+      <stop offset="72%" stop-color="#dfa062"/>
+      <stop offset="100%" stop-color="#f4d49c"/>
+    </linearGradient>
+    <linearGradient id="dune1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c98548"/>
+      <stop offset="100%" stop-color="#8b4f26"/>
+    </linearGradient>
+    <linearGradient id="salt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7ebd4"/>
+      <stop offset="45%" stop-color="#ebd7b8"/>
+      <stop offset="100%" stop-color="#c69d6d"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="42%" r="28%">
+      <stop offset="0%" stop-color="#fff9e6"/>
+      <stop offset="60%" stop-color="#f6c572" stop-opacity=".6"/>
+      <stop offset="100%" stop-color="#dfa062" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="520" height="780" fill="url(#sky)"/>
+  <circle cx="260" cy="360" r="160" fill="url(#sun)"/>
+  <circle cx="260" cy="360" r="54" fill="#fff3cf" opacity=".9"/>
+
+  <!-- Layered warm dusk clouds -->
+  <g fill="#e9ad76" opacity=".32">
+    <ellipse cx="130" cy="190" rx="140" ry="18"/>
+    <ellipse cx="380" cy="240" rx="150" ry="16"/>
+    <ellipse cx="240" cy="295" rx="170" ry="14"/>
+  </g>
+
+  <!-- Distant ochre ridges -->
+  <path d="M0 440 Q120 390 250 425 Q390 385 520 420 V520 H0 Z" fill="#9a5c32" opacity=".7"/>
+  <path d="M0 470 Q150 420 310 455 Q420 430 520 460 V540 H0 Z" fill="url(#dune1)"/>
+
+  <!-- Shimmering desert salt flats -->
+  <rect x="0" y="485" width="520" height="295" fill="url(#salt)"/>
+  <!-- Perspective crystalline salt polygon lines -->
+  <g stroke="#fffaf0" stroke-width="1.4" stroke-opacity=".55" fill="none">
+    <path d="M260 485 L40 780 M260 485 L155 780 M260 485 L365 780 M260 485 L480 780"/>
+    <line x1="80" y1="540" x2="440" y2="540" stroke-opacity=".35"/>
+    <line x1="40" y1="600" x2="480" y2="600" stroke-opacity=".4"/>
+    <line x1="0" y1="675" x2="520" y2="675" stroke-opacity=".45"/>
+  </g>
+
+  <!-- Historic caravan silhouette along the horizon ridge -->
+  <g fill="#3c1e10">
+    <!-- Lead walker -->
+    <circle cx="176" cy="462" r="3"/>
+    <path d="M174 466 L178 466 L180 483 L172 483 Z"/>
+    <!-- Camel 1 -->
+    <path d="M198 483 L200 468 Q206 456 213 465 Q219 456 225 468 L228 455 L234 453 L233 460 L229 472 L228 483 H224 L223 473 L205 473 L204 483 Z"/>
+    <!-- Camel 2 -->
+    <path d="M244 483 L246 469 Q252 458 258 466 Q264 458 270 469 L273 457 L278 455 L277 461 L274 472 L273 483 H269 L268 474 L250 474 L249 483 Z"/>
+    <!-- Camel 3 -->
+    <path d="M288 483 L290 470 Q295 460 301 467 Q307 460 312 470 L315 459 L320 457 L319 463 L316 473 L315 483 H311 L310 475 L294 475 L293 483 Z"/>
+  </g>
+
+  <!-- Subtle warm reflection on salt crust -->
+  <ellipse cx="260" cy="520" rx="110" ry="12" fill="#ffe7b2" opacity=".35"/>
+
+  <rect x="20" y="20" width="480" height="740" rx="8" fill="none" stroke="#c59b49" stroke-width="1.5" stroke-opacity=".45"/>
+</svg>

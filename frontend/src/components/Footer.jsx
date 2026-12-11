@@ -20,7 +20,10 @@ export default function Footer() {
           <Link to="/register">Become an author</Link>
           <Link to="/library">My library</Link>
         </div>
-        <p className="muted small">© {new Date().getFullYear()} {APP_NAME}. Happy reading.</p>
+        <div className="footer-meta">
+          <p className="muted small">© {new Date().getFullYear()} {APP_NAME}. Happy reading.</p>
+          <p className="muted small footer-credit">Design and Developed by Suman Sett</p>
+        </div>
       </div>
     </footer>
   );

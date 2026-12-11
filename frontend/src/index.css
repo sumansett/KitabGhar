@@ -469,6 +469,8 @@ th.right, td.right { text-align: right; }
 .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
 .footer-links a { color: var(--ink-soft); font-size: .92rem; }
 .footer p { font-family: var(--summary); margin: 4px 0 0; }
+.footer-meta { text-align: right; }
+.footer-credit { font-weight: 600; color: var(--ink-soft); }
 
 /* ==========================================================
    Reader
@@ -563,6 +565,7 @@ th.right, td.right { text-align: right; }
   .buy-box .btn-row { width: 100%; }
   .buy-box .btn { flex: 1; }
   .footer-inner { grid-template-columns: 1fr; }
+  .footer-meta { text-align: left; }
   .form-grid { grid-template-columns: 1fr; }
   .form-grid .span2 { grid-column: auto; }
   .stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }

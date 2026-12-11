@@ -28,18 +28,18 @@ const makeChapters = (titles) =>
   }));
 
 const catalogue = [
-  ['The Lantern Keeper\'s Daughter', 'Meera Iyer', 'Fiction', 249, 'A lighthouse, a missing ledger and a girl who can read the sea. A slow, warm mystery set on the Konkan coast.', ['mystery', 'coast', 'family']],
-  ['Monsoon Letters', 'Arjun Nair', 'Fiction', 199, 'Twelve letters written across one rainy season that quietly rearrange two families.', ['letters', 'family']],
-  ['A Short Atlas of Quiet Places', 'Ritu Sharma', 'Travel', 299, 'Small towns, slow trains and the art of arriving without a plan.', ['travel', 'essays']],
-  ['Spice Routes at Home', 'Farah Khan', 'Cooking', 349, 'Forty weeknight recipes built on a dozen spices and a very small pantry.', ['recipes', 'indian']],
-  ['The Calm Mind Workbook', 'Dr. Anil Verma', 'Self-Help', 0, 'A free, practical workbook for building a steadier attention span.', ['mindfulness', 'free']],
-  ['Code Like a Craftsperson', 'Neha Kulkarni', 'Technology', 399, 'Habits, tools and small rituals for writing software you are proud of.', ['programming', 'career']],
-  ['Little Rivers of Time', 'Sameer Joshi', 'History', 279, 'The history of an ordinary river town, told through its ferry, bazaar and school.', ['history', 'india']],
-  ['The Quiet Equation', 'Isha Menon', 'Science', 329, 'A friendly walk through the maths that quietly runs the modern world.', ['maths', 'popular science']],
-  ['Paper Kites over Jaipur', 'Meera Iyer', 'Children', 149, 'Two cousins, one rooftop and the greatest kite battle the old city has seen.', ['kids', 'illustrated']],
-  ['Founders on Foot', 'Karan Malhotra', 'Business', 359, 'How a dozen small-town founders built companies without a single investor meeting.', ['startups', 'india']],
-  ['Verses for Slow Evenings', 'Tara Bose', 'Poetry', 129, 'A pocket collection of evening poems about tea, trains and returning home.', ['poetry']],
-  ['The Last Printing Press', 'Arjun Nair', 'Fiction', 219, 'In a town that has stopped reading, one printer refuses to switch off his machine.', ['literary', 'town']],
+  ['The Lantern Keeper\'s Daughter', 'Meera Iyer', 'Fiction', 249, 'A lighthouse, a missing ledger and a girl who can read the sea. A slow, warm mystery set on the Konkan coast.', ['mystery', 'coast', 'family'], '/covers/lantern-keepers-daughter.jpg'],
+  ['Monsoon Letters', 'Arjun Nair', 'Fiction', 199, 'Twelve letters written across one rainy season that quietly rearrange two families.', ['letters', 'family'], '/covers/monsoon-letters.jpg'],
+  ['A Short Atlas of Quiet Places', 'Ritu Sharma', 'Travel', 299, 'Small towns, slow trains and the art of arriving without a plan.', ['travel', 'essays'], '/covers/short-atlas-quiet-places.jpg'],
+  ['Spice Routes at Home', 'Farah Khan', 'Cooking', 349, 'Forty weeknight recipes built on a dozen spices and a very small pantry.', ['recipes', 'indian'], '/covers/spice-routes-at-home.jpg'],
+  ['The Calm Mind Workbook', 'Dr. Anil Verma', 'Self-Help', 0, 'A free, practical workbook for building a steadier attention span.', ['mindfulness', 'free'], '/covers/calm-mind-workbook.svg'],
+  ['Code Like a Craftsperson', 'Neha Kulkarni', 'Technology', 399, 'Habits, tools and small rituals for writing software you are proud of.', ['programming', 'career'], '/covers/code-like-craftsperson.svg'],
+  ['Little Rivers of Time', 'Sameer Joshi', 'History', 279, 'The history of an ordinary river town, told through its ferry, bazaar and school.', ['history', 'india'], '/covers/little-rivers-of-time.jpg'],
+  ['The Quiet Equation', 'Isha Menon', 'Science', 329, 'A friendly walk through the maths that quietly runs the modern world.', ['maths', 'popular science'], '/covers/quiet-equation.jpg'],
+  ['Paper Kites over Jaipur', 'Meera Iyer', 'Children', 149, 'Two cousins, one rooftop and the greatest kite battle the old city has seen.', ['kids', 'illustrated'], '/covers/paper-kites-jaipur.jpg'],
+  ['Founders on Foot', 'Karan Malhotra', 'Business', 359, 'How a dozen small-town founders built companies without a single investor meeting.', ['startups', 'india'], '/covers/founders-on-foot.jpg'],
+  ['Verses for Slow Evenings', 'Tara Bose', 'Poetry', 129, 'A pocket collection of evening poems about tea, trains and returning home.', ['poetry'], '/covers/verses-slow-evenings.jpg'],
+  ['The Last Printing Press', 'Arjun Nair', 'Fiction', 219, 'In a town that has stopped reading, one printer refuses to switch off his machine.', ['literary', 'town'], '/covers/last-printing-press.jpg'],
 ];
 
 const run = async () => {
@@ -57,11 +57,11 @@ const run = async () => {
   ]);
 
   const books = [];
-  for (const [i, [title, author, category, price, description, tags]] of catalogue.entries()) {
+  for (const [i, [title, author, category, price, description, tags, coverUrl]] of catalogue.entries()) {
     const publisher = author === 'Arjun Nair' ? authors[1] : authors[0];
     books.push(
       await Book.create({
-        title, author, category, price, description, tags,
+        title, author, category, price, description, tags, coverUrl,
         publisher: publisher._id,
         pages: 120 + i * 17,
         format: 'TEXT',
@@ -73,6 +73,7 @@ const run = async () => {
   }
   await Book.create({
     title: 'Draft: The Salt Road', author: 'Meera Iyer', category: 'History', price: 199,
+    coverUrl: '/covers/draft-salt-road.svg',
     description: 'Awaiting admin review (demo of the approval flow).', publisher: authors[0]._id, status: 'pending',
     chapters: makeChapters(['Prologue']),
   });
