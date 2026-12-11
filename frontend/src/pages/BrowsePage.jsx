@@ -45,38 +45,49 @@ export default function BrowsePage() {
 
       <div className="browse-layout">
         <aside className="filters">
-          <form onSubmit={(e) => { e.preventDefault(); set('search', search.trim()); }}>
+          <div className="filters-head">
+            <h2>Filters</h2>
+            <button type="button" className="filters-reset" onClick={() => { setParams({}); setSearch(''); }}>Reset</button>
+          </div>
+
+          <form className="filters-group" onSubmit={(e) => { e.preventDefault(); set('search', search.trim()); }}>
             <label>Search</label>
             <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Title, author, topic" />
           </form>
 
-          <label>Category</label>
-          <select value={get('category')} onChange={(e) => set('category', e.target.value)}>
-            <option value="">All categories</option>
-            {cats.map((c) => <option key={c.name} value={c.name}>{c.name} ({c.count})</option>)}
-          </select>
+          <div className="filters-group">
+            <label>Category</label>
+            <select value={get('category')} onChange={(e) => set('category', e.target.value)}>
+              <option value="">All categories</option>
+              {cats.map((c) => <option key={c.name} value={c.name}>{c.name} ({c.count})</option>)}
+            </select>
+          </div>
 
-          <label>Format</label>
-          <select value={get('format')} onChange={(e) => set('format', e.target.value)}>
-            <option value="">Any format</option>
-            {['EPUB', 'PDF', 'MOBI', 'TEXT'].map((f) => <option key={f}>{f}</option>)}
-          </select>
+          <div className="filters-group">
+            <label>Format</label>
+            <select value={get('format')} onChange={(e) => set('format', e.target.value)}>
+              <option value="">Any format</option>
+              {['EPUB', 'PDF', 'MOBI', 'TEXT'].map((f) => <option key={f}>{f}</option>)}
+            </select>
+          </div>
 
-          <label>Sort by</label>
-          <select value={get('sort', 'newest')} onChange={(e) => set('sort', e.target.value)}>
-            <option value="newest">Newest</option>
-            <option value="popular">Most popular</option>
-            <option value="rating">Top rated</option>
-            <option value="priceAsc">Price: low to high</option>
-            <option value="priceDesc">Price: high to low</option>
-          </select>
+          <div className="filters-group">
+            <label>Sort by</label>
+            <select value={get('sort', 'newest')} onChange={(e) => set('sort', e.target.value)}>
+              <option value="newest">Newest</option>
+              <option value="popular">Most popular</option>
+              <option value="rating">Top rated</option>
+              <option value="priceAsc">Price: low to high</option>
+              <option value="priceDesc">Price: high to low</option>
+            </select>
+          </div>
 
           <label className="check">
             <input type="checkbox" checked={get('free') === 'true'} onChange={(e) => set('free', e.target.checked ? 'true' : '')} />
-            Free books only
+            <span>Free books only</span>
           </label>
 
-          <button className="btn btn-ghost btn-block" onClick={() => { setParams({}); setSearch(''); }}>Clear filters</button>
+          <button type="button" className="btn btn-ghost btn-sm btn-block filters-clear" onClick={() => { setParams({}); setSearch(''); }}>Clear filters</button>
         </aside>
 
         <section>
