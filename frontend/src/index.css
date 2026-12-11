@@ -150,7 +150,6 @@ img { max-width: 100%; }
   perspective: 1400px;
   transform-style: preserve-3d;
   cursor: pointer;
-  transition: transform .65s cubic-bezier(.22, 1, .36, 1);
   outline: none;
 }
 .hero-book-3d::after {
@@ -163,18 +162,17 @@ img { max-width: 100%; }
   border-radius: 50%;
   background: radial-gradient(ellipse at center, rgba(42, 20, 11, .28), transparent 72%);
   pointer-events: none;
-  transition: transform .65s ease, opacity .65s ease;
+  transition: transform .6s ease;
 }
-.hero-book-3d:hover,
-.hero-book-3d.open {
-  transform: translateX(38%);
-}
-.hero-book-3d:hover::after,
-.hero-book-3d.open::after {
-  transform: translateX(-22%) scaleX(1.35);
+.bk-whole {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform .6s cubic-bezier(.22, 1, .36, 1);
 }
 .bk-back,
-.bk-base,
 .bk-leaf,
 .bk-cover {
   position: absolute;
@@ -182,17 +180,29 @@ img { max-width: 100%; }
   border-radius: 6px 14px 14px 6px;
 }
 .bk-back {
-  background: linear-gradient(155deg, #3b1f12, #231108);
-  box-shadow: 0 20px 42px rgba(42, 20, 11, .3), 0 4px 12px rgba(42, 20, 11, .18);
-  transform: translateZ(-2px);
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transform: translateZ(-2px) rotateY(0deg);
+  transition: transform .6s ease;
 }
-.bk-base {
-  inset: 6px 6px 6px 2px;
+.bk-back-inside,
+.bk-back-outer {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+.bk-back-inside {
+  inset: 5px 5px 5px 2px;
   border-radius: 3px 10px 10px 3px;
   background: linear-gradient(90deg, #e5d2af 0%, #f8eed9 14%, #f4e6ca 100%);
   border: 1px solid #d7be92;
   padding: 18% 14%;
-  transform: translateZ(0px);
+}
+.bk-back-outer {
+  border-radius: 6px 14px 14px 6px;
+  background: linear-gradient(145deg, #3a1e11 0%, #241108 100%);
+  box-shadow: 0 20px 42px rgba(42, 20, 11, .32), inset 0 1px 0 rgba(255, 232, 188, .1);
+  transform: rotateY(180deg);
 }
 .bk-leaf {
   inset: 6px 6px 6px 2px;
@@ -292,43 +302,69 @@ img { max-width: 100%; }
   box-shadow: 0 4px 8px rgba(42, 20, 11, .28);
 }
 
+/* Full forward book cycle: front cover opens -> pages 1..3 turn -> back cover closes -> whole book flips back to front cover */
+.hero-book-3d:hover .bk-whole,
+.hero-book-3d.open .bk-whole {
+  animation: bookWholeCycle 6.4s cubic-bezier(.4, 0, .2, 1) infinite;
+}
 .hero-book-3d:hover .bk-cover,
 .hero-book-3d.open .bk-cover {
-  transform: translateZ(4px) rotateY(-162deg);
+  animation: frontCoverCycle 6.4s cubic-bezier(.4, 0, .2, 1) infinite;
 }
 .hero-book-3d:hover .bk-leaf.l1,
 .hero-book-3d.open .bk-leaf.l1 {
-  animation: pageTurn1 5.2s ease-in-out .35s infinite;
+  animation: leaf1Cycle 6.4s cubic-bezier(.4, 0, .2, 1) infinite;
 }
 .hero-book-3d:hover .bk-leaf.l2,
 .hero-book-3d.open .bk-leaf.l2 {
-  animation: pageTurn2 5.2s ease-in-out 1.45s infinite;
+  animation: leaf2Cycle 6.4s cubic-bezier(.4, 0, .2, 1) infinite;
 }
 .hero-book-3d:hover .bk-leaf.l3,
 .hero-book-3d.open .bk-leaf.l3 {
-  animation: pageTurn3 5.2s ease-in-out 2.55s infinite;
+  animation: leaf3Cycle 6.4s cubic-bezier(.4, 0, .2, 1) infinite;
 }
-@keyframes pageTurn1 {
-  0%, 8% { transform: translateZ(3px) rotateY(0deg); }
-  26%, 70% { transform: translateZ(3px) rotateY(-158deg); }
-  84%, 100% { transform: translateZ(3px) rotateY(0deg); }
+.hero-book-3d:hover .bk-back,
+.hero-book-3d.open .bk-back {
+  animation: backCoverCycle 6.4s cubic-bezier(.4, 0, .2, 1) infinite;
 }
-@keyframes pageTurn2 {
-  0%, 8% { transform: translateZ(2px) rotateY(0deg); }
-  26%, 70% { transform: translateZ(2px) rotateY(-156deg); }
-  84%, 100% { transform: translateZ(2px) rotateY(0deg); }
+
+@keyframes bookWholeCycle {
+  0%       { transform: translateX(0%) rotateY(0deg); }
+  10%, 72% { transform: translateX(38%) rotateY(0deg); }
+  88%, 99.9% { transform: translateX(0%) rotateY(164deg); }
+  100%     { transform: translateX(0%) rotateY(0deg); }
 }
-@keyframes pageTurn3 {
-  0%, 8% { transform: translateZ(1px) rotateY(0deg); }
-  26%, 70% { transform: translateZ(1px) rotateY(-154deg); }
-  84%, 100% { transform: translateZ(1px) rotateY(0deg); }
+@keyframes frontCoverCycle {
+  0%       { transform: translateZ(4px) rotateY(0deg); }
+  12%, 99.9% { transform: translateZ(4px) rotateY(-164deg); }
+  100%     { transform: translateZ(4px) rotateY(0deg); }
+}
+@keyframes leaf1Cycle {
+  0%, 14%  { transform: translateZ(3px) rotateY(0deg); }
+  26%, 99.9% { transform: translateZ(3px) rotateY(-162deg); }
+  100%     { transform: translateZ(3px) rotateY(0deg); }
+}
+@keyframes leaf2Cycle {
+  0%, 28%  { transform: translateZ(2px) rotateY(0deg); }
+  40%, 99.9% { transform: translateZ(2px) rotateY(-160deg); }
+  100%     { transform: translateZ(2px) rotateY(0deg); }
+}
+@keyframes leaf3Cycle {
+  0%, 42%  { transform: translateZ(1px) rotateY(0deg); }
+  54%, 99.9% { transform: translateZ(1px) rotateY(-158deg); }
+  100%     { transform: translateZ(1px) rotateY(0deg); }
+}
+@keyframes backCoverCycle {
+  0%, 56%  { transform: translateZ(-2px) rotateY(0deg); }
+  68%, 99.9% { transform: translateZ(-2px) rotateY(-156deg); }
+  100%     { transform: translateZ(-2px) rotateY(0deg); }
 }
 @keyframes heroFadeUp {
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-copy, .hero-art, .hero-book-3d, .bk-cover, .bk-leaf { animation: none !important; transition: none !important; }
+  .hero-copy, .hero-art, .hero-book-3d, .bk-whole, .bk-cover, .bk-leaf, .bk-back { animation: none !important; transition: none !important; }
 }
 
 /* ---------- Sections / grids ---------- */
@@ -579,7 +615,13 @@ th.right, td.right { text-align: right; }
   .hero-art { grid-column: 2; grid-row: 1; max-width: 124px; justify-self: end; }
   .hero-book-wrap { padding: 4px 0 12px; }
   .hero-book-3d { width: 96px; }
-  .hero-book-3d:hover, .hero-book-3d.open { transform: translateX(0); }
+  .hero-book-3d:hover .bk-whole, .hero-book-3d.open .bk-whole { animation-name: bookWholeCycleMobile; }
+  @keyframes bookWholeCycleMobile {
+    0%         { transform: translateX(0%) rotateY(0deg); }
+    10%, 72%   { transform: translateX(12%) rotateY(0deg); }
+    88%, 99.9% { transform: translateX(0%) rotateY(164deg); }
+    100%       { transform: translateX(0%) rotateY(0deg); }
+  }
   .bk-gold-frame { inset: 8px 8px 8px 13px; }
   .bk-spine { width: 9px; }
   .bk-ribbon { width: 10px; height: 16px; right: 12px; bottom: -10px; }

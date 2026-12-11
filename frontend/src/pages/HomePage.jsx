@@ -100,42 +100,49 @@ export default function HomePage() {
                   }
                 }}
               >
-                <div className="bk-back" />
-                <div className="bk-base">
-                  <div className="bk-page-lines">
-                    <span className="bk-ch" />
-                    <i /><i /><i /><i /><i className="short" />
-                  </div>
-                </div>
-
-                {[1, 2, 3].map((n) => (
-                  <div key={n} className={`bk-leaf l${n}`}>
-                    <div className="leaf-face leaf-front">
+                <div className="bk-whole">
+                  <div className="bk-back">
+                    <div className="bk-back-inside">
                       <div className="bk-page-lines">
                         <span className="bk-ch" />
                         <i /><i /><i /><i /><i className="short" />
                       </div>
                     </div>
-                    <div className="leaf-face leaf-back">
-                      <div className="bk-page-lines">
-                        <i /><i /><i /><i /><i className="short" />
-                      </div>
+                    <div className="bk-back-outer">
+                      <span className="bk-spine" />
+                      <span className="bk-gold-frame" />
                     </div>
                   </div>
-                ))}
 
-                <div className="bk-cover">
-                  <div className="bk-cover-front">
-                    <span className="bk-spine" />
-                    <span className="bk-gold-frame" />
-                    <svg className="bk-crest" viewBox="0 0 64 64" fill="none">
-                      <circle cx="32" cy="32" r="22" stroke="currentColor" strokeWidth="1.4" strokeOpacity=".6" />
-                      <path d="M18 23h10a4 4 0 0 1 4 4v16a3 3 0 0 0-3-3H18V23Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-                      <path d="M46 23H36a4 4 0 0 0-4 4v16a3 3 0 0 1 3-3h11V23Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-                    </svg>
-                    <span className="bk-ribbon" />
+                  {[1, 2, 3].map((n) => (
+                    <div key={n} className={`bk-leaf l${n}`}>
+                      <div className="leaf-face leaf-front">
+                        <div className="bk-page-lines">
+                          <span className="bk-ch" />
+                          <i /><i /><i /><i /><i className="short" />
+                        </div>
+                      </div>
+                      <div className="leaf-face leaf-back">
+                        <div className="bk-page-lines">
+                          <i /><i /><i /><i /><i className="short" />
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+
+                  <div className="bk-cover">
+                    <div className="bk-cover-front">
+                      <span className="bk-spine" />
+                      <span className="bk-gold-frame" />
+                      <svg className="bk-crest" viewBox="0 0 64 64" fill="none">
+                        <circle cx="32" cy="32" r="22" stroke="currentColor" strokeWidth="1.4" strokeOpacity=".6" />
+                        <path d="M18 23h10a4 4 0 0 1 4 4v16a3 3 0 0 0-3-3H18V23Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+                        <path d="M46 23H36a4 4 0 0 0-4 4v16a3 3 0 0 1 3-3h11V23Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+                      </svg>
+                      <span className="bk-ribbon" />
+                    </div>
+                    <div className="bk-cover-inside" />
                   </div>
-                  <div className="bk-cover-inside" />
                 </div>
               </div>
             </div>
