@@ -162,10 +162,11 @@ img { max-width: 100%; }
   cursor: pointer;
   outline: none;
   transform-style: preserve-3d;
-  transition: transform .55s cubic-bezier(.22, 1, .36, 1);
+  transition: transform 1.1s cubic-bezier(.22, 1, .36, 1);
 }
 .hero-book-3d.open {
   transform: translateX(48%);
+  transition: transform .32s cubic-bezier(.22, 1, .36, 1);
 }
 .bk-back,
 .bk-base,
@@ -224,7 +225,7 @@ img { max-width: 100%; }
   transform-origin: left center;
   transform-style: preserve-3d;
   transform: translateZ(8px) rotateY(0deg);
-  transition: transform .55s cubic-bezier(.22, 1, .36, 1);
+  transition: transform 1.1s cubic-bezier(.22, 1, .36, 1);
 }
 .bk-cover-front,
 .bk-cover-inside {
@@ -285,6 +286,7 @@ img { max-width: 100%; }
 
 .hero-book-3d.open .bk-cover {
   transform: translateZ(8px) rotateY(-166deg);
+  transition: transform .32s cubic-bezier(.22, 1, .36, 1);
 }
 @keyframes heroFadeUp {
   from { opacity: 0; transform: translateY(14px); }
