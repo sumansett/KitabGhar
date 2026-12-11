@@ -182,7 +182,7 @@ img { max-width: 100%; }
 .bk-back {
   transform-origin: left center;
   transform-style: preserve-3d;
-  transform: translateZ(-2px) rotateY(0deg);
+  transform: translateZ(-4px) rotateY(0deg);
   transition: transform .6s ease;
 }
 .bk-back-inside,
@@ -197,12 +197,13 @@ img { max-width: 100%; }
   background: linear-gradient(90deg, #e5d2af 0%, #f8eed9 14%, #f4e6ca 100%);
   border: 1px solid #d7be92;
   padding: 18% 14%;
+  transform: translateZ(0.5px);
 }
 .bk-back-outer {
   border-radius: 6px 14px 14px 6px;
-  background: linear-gradient(145deg, #3a1e11 0%, #241108 100%);
-  box-shadow: 0 20px 42px rgba(42, 20, 11, .32), inset 0 1px 0 rgba(255, 232, 188, .1);
-  transform: rotateY(180deg);
+  background: linear-gradient(145deg, #432415 0%, #241108 100%);
+  box-shadow: 0 20px 42px rgba(42, 20, 11, .32), inset 0 1px 0 rgba(255, 232, 188, .12);
+  transform: rotateY(180deg) translateZ(0.5px);
 }
 .bk-leaf {
   inset: 6px 6px 6px 2px;
@@ -210,9 +211,9 @@ img { max-width: 100%; }
   transform-style: preserve-3d;
   transition: transform .5s ease;
 }
-.bk-leaf.l1 { transform: translateZ(3px) rotateY(0deg); }
-.bk-leaf.l2 { transform: translateZ(2px) rotateY(0deg); }
-.bk-leaf.l3 { transform: translateZ(1px) rotateY(0deg); }
+.bk-leaf.l1 { transform: translateZ(6px) rotateY(0deg); }
+.bk-leaf.l2 { transform: translateZ(3px) rotateY(0deg); }
+.bk-leaf.l3 { transform: translateZ(0px) rotateY(0deg); }
 .leaf-face {
   position: absolute;
   inset: 0;
@@ -223,10 +224,11 @@ img { max-width: 100%; }
 }
 .leaf-front {
   background: linear-gradient(90deg, #e7d5b4 0%, #faf1de 14%, #f5e8ce 100%);
+  transform: translateZ(0.3px);
 }
 .leaf-back {
   background: linear-gradient(270deg, #e5d2af 0%, #f8eed9 14%, #f2e2c2 100%);
-  transform: rotateY(180deg);
+  transform: rotateY(180deg) translateZ(0.3px);
 }
 .bk-page-lines {
   display: grid;
@@ -252,7 +254,7 @@ img { max-width: 100%; }
 .bk-cover {
   transform-origin: left center;
   transform-style: preserve-3d;
-  transform: translateZ(4px) rotateY(0deg);
+  transform: translateZ(10px) rotateY(0deg);
   transition: transform .7s cubic-bezier(.22, 1, .36, 1);
 }
 .bk-cover-front,
@@ -268,11 +270,12 @@ img { max-width: 100%; }
   display: grid;
   place-items: center;
   color: #d9b262;
+  transform: translateZ(0.5px);
 }
 .bk-cover-inside {
   background: linear-gradient(270deg, #e2cda5 0%, #f3e4c7 18%, #efe0c1 100%);
   border: 1px solid #cdb284;
-  transform: rotateY(180deg);
+  transform: rotateY(180deg) translateZ(0.5px);
 }
 .bk-spine {
   position: absolute;
@@ -331,33 +334,33 @@ img { max-width: 100%; }
 @keyframes bookWholeCycle {
   0%       { transform: translateX(0%) rotateY(0deg); }
   10%, 72% { transform: translateX(38%) rotateY(0deg); }
-  88%, 99.9% { transform: translateX(0%) rotateY(164deg); }
+  88%, 99.9% { transform: translateX(0%) rotateY(162deg); }
   100%     { transform: translateX(0%) rotateY(0deg); }
 }
 @keyframes frontCoverCycle {
-  0%       { transform: translateZ(4px) rotateY(0deg); }
-  12%, 99.9% { transform: translateZ(4px) rotateY(-164deg); }
-  100%     { transform: translateZ(4px) rotateY(0deg); }
+  0%       { transform: translateZ(10px) rotateY(0deg); }
+  12%, 99.9% { transform: translateZ(10px) rotateY(-162deg); }
+  100%     { transform: translateZ(10px) rotateY(0deg); }
 }
 @keyframes leaf1Cycle {
-  0%, 14%  { transform: translateZ(3px) rotateY(0deg); }
-  26%, 99.9% { transform: translateZ(3px) rotateY(-162deg); }
-  100%     { transform: translateZ(3px) rotateY(0deg); }
+  0%, 14%  { transform: translateZ(6px) rotateY(0deg); }
+  26%, 99.9% { transform: translateZ(6px) rotateY(-162deg); }
+  100%     { transform: translateZ(6px) rotateY(0deg); }
 }
 @keyframes leaf2Cycle {
-  0%, 28%  { transform: translateZ(2px) rotateY(0deg); }
-  40%, 99.9% { transform: translateZ(2px) rotateY(-160deg); }
-  100%     { transform: translateZ(2px) rotateY(0deg); }
+  0%, 28%  { transform: translateZ(3px) rotateY(0deg); }
+  40%, 99.9% { transform: translateZ(3px) rotateY(-162deg); }
+  100%     { transform: translateZ(3px) rotateY(0deg); }
 }
 @keyframes leaf3Cycle {
-  0%, 42%  { transform: translateZ(1px) rotateY(0deg); }
-  54%, 99.9% { transform: translateZ(1px) rotateY(-158deg); }
-  100%     { transform: translateZ(1px) rotateY(0deg); }
+  0%, 42%  { transform: translateZ(0px) rotateY(0deg); }
+  54%, 99.9% { transform: translateZ(0px) rotateY(-162deg); }
+  100%     { transform: translateZ(0px) rotateY(0deg); }
 }
 @keyframes backCoverCycle {
-  0%, 56%  { transform: translateZ(-2px) rotateY(0deg); }
-  68%, 99.9% { transform: translateZ(-2px) rotateY(-156deg); }
-  100%     { transform: translateZ(-2px) rotateY(0deg); }
+  0%, 56%  { transform: translateZ(-4px) rotateY(0deg); }
+  68%, 99.9% { transform: translateZ(-4px) rotateY(-162deg); }
+  100%     { transform: translateZ(-4px) rotateY(0deg); }
 }
 @keyframes heroFadeUp {
   from { opacity: 0; transform: translateY(14px); }
