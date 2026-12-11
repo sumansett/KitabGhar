@@ -7,7 +7,12 @@ export default function Footer() {
     <footer className="footer">
       <div className="container footer-inner">
         <div>
-          <div className="brand"><span className="brand-mark"><BookOpen size={18} /></span><span>{APP_NAME}</span></div>
+          <div className="brand">
+            <span className="brand-mark"><BookOpen size={18} /></span>
+            <span className="brand-text">
+              {APP_NAME === 'KitabGhar' ? <>Kitab<em>Ghar</em></> : APP_NAME}
+            </span>
+          </div>
           <p className="muted small">A calm corner of the internet for readers, authors and publishers.</p>
         </div>
         <div className="footer-links">

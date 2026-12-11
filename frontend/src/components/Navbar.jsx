@@ -8,7 +8,6 @@ export default function Navbar() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
-  const [q, setQ] = useState('');
   const [unread, setUnread] = useState(0);
   const [menu, setMenu] = useState(false);
   const menuRef = useRef(null);
@@ -24,12 +23,6 @@ export default function Navbar() {
     return () => document.removeEventListener('mousedown', close);
   }, []);
 
-  const submit = (e) => {
-    e.preventDefault();
-    navigate(`/browse?search=${encodeURIComponent(q)}`);
-    setOpen(false);
-  };
-
   const link = ({ isActive }) => (isActive ? 'active' : '');
 
   return (
@@ -37,7 +30,9 @@ export default function Navbar() {
       <div className="container nav-inner">
         <Link to="/" className="brand" onClick={() => setOpen(false)}>
           <span className="brand-mark"><BookOpen size={18} /></span>
-          <span>{APP_NAME}</span>
+          <span className="brand-text">
+            {APP_NAME === 'KitabGhar' ? <>Kitab<em>Ghar</em></> : APP_NAME}
+          </span>
         </Link>
 
         <button className="nav-toggle" onClick={() => setOpen(!open)} aria-label="Toggle menu">
@@ -50,10 +45,6 @@ export default function Navbar() {
           {user && <NavLink to="/library" className={link}>My Library</NavLink>}
           {user && (user.role === 'author' || user.role === 'admin') && <NavLink to="/author" className={link}>Author Studio</NavLink>}
         </nav>
-
-        <form className={`nav-search ${open ? 'open' : ''}`} onSubmit={submit} role="search">
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search books, authors, genres" aria-label="Search books" />
-        </form>
 
         <div className={`nav-actions ${open ? 'open' : ''}`}>
           {user ? (
