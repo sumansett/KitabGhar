@@ -61,7 +61,10 @@ export default function HomePage() {
       <section className="hero">
         <div className="container hero-inner">
           <div className="hero-copy">
-            <h1>Find your next favourite story, and read it anywhere.</h1>
+            <h1>
+              Find your next <span className="hero-story">favourite story</span>, and{' '}
+              <span className="hero-anywhere">read it anywhere.</span>
+            </h1>
             <p>Browse a growing shelf of eBooks, keep them in your personal library, and pick up exactly where you left off on any device.</p>
             <form
               className="hero-search"
