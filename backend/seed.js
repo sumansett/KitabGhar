@@ -106,7 +106,7 @@ const run = async () => {
   }
   await Progress.create({ user: readers[0]._id, book: books[0]._id, percent: 40, position: 2 });
 
-  console.log('\n🌱 Seed complete. Demo logins:');
+  console.log('\nSeed complete. Demo logins:');
   console.log(`   Admin  (port 5174): ${env.adminEmail} / ${env.adminPassword}`);
   console.log('   Reader (port 5173): reader@kitabghar.com / Reader@123');
   console.log('   Author (port 5173): meera@kitabghar.com / Author@123\n');

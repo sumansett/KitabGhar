@@ -61,7 +61,7 @@ app.use(errorHandler);
 
 connectDB().then(() => {
   const server = app.listen(env.port, () => {
-    console.log(`📚 KitabGhar API running on port ${env.port} (${env.nodeEnv})`);
+    console.log(`KitabGhar API running on port ${env.port} (${env.nodeEnv})`);
     console.log(`   Allowed origins: ${[...allowedOrigins].join(', ')}`);
   });
 

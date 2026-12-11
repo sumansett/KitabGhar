@@ -34,7 +34,7 @@ export const addReview = asyncHandler(async (req, res) => {
     { upsert: true, new: true, setDefaultsOnInsert: true }
   );
   await recalcRating(book._id);
-  notify(book.publisher, 'New review', `${req.user.name} rated "${book.title}" ${rating}★`, 'info');
+  notify(book.publisher, 'New review', `${req.user.name} rated "${book.title}" ${rating}/5`, 'info');
   res.status(201).json({ review });
 });
 

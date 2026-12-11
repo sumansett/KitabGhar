@@ -13,9 +13,9 @@ export default async function connectDB() {
     }
     mongoose.set('strictQuery', true);
     const conn = await mongoose.connect(env.mongoUri);
-    console.log(`✅ MongoDB connected: ${conn.connection.host}/${conn.connection.name}`);
+    console.log(`MongoDB connected: ${conn.connection.host}/${conn.connection.name}`);
   } catch (err) {
-    console.error('❌ MongoDB connection failed:', err.message);
+    console.error('MongoDB connection failed:', err.message);
     console.error('   Make sure MongoDB is running and MONGO_URI in the root .env is correct.');
     process.exit(1);
   }
