@@ -27,6 +27,7 @@ export default function HomePage() {
   const toast = useToast();
   const navigate = useNavigate();
   const [upgrading, setUpgrading] = useState(false);
+  const [bookOpen, setBookOpen] = useState(false);
   const [q, setQ] = useState('');
   const [featured, setFeatured] = useState([]);
   const [fresh, setFresh] = useState([]);
@@ -84,67 +85,59 @@ export default function HomePage() {
               </p>
             )}
           </div>
-          <div className="hero-art" aria-hidden="true">
-            <div className="hero-stage">
-              <svg className="hero-svg" viewBox="0 0 360 340" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <linearGradient id="archBg" x1="180" y1="20" x2="180" y2="320" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#EAD7B7" />
-                    <stop offset="100%" stopColor="#F6ECD9" />
-                  </linearGradient>
-                  <linearGradient id="sunBeam" x1="255" y1="55" x2="95" y2="275" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#C59B49" stopOpacity="0.28" />
-                    <stop offset="100%" stopColor="#C59B49" stopOpacity="0" />
-                  </linearGradient>
-                  <linearGradient id="goldOrb" x1="230" y1="45" x2="285" y2="105" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#E4C47D" />
-                    <stop offset="100%" stopColor="#B88B38" />
-                  </linearGradient>
-                  <linearGradient id="coverGrad" x1="70" y1="180" x2="290" y2="290" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#74523A" />
-                    <stop offset="100%" stopColor="#4A3020" />
-                  </linearGradient>
-                </defs>
+          <div className="hero-art">
+            <div className="hero-book-wrap">
+              <div
+                className={`hero-book-3d ${bookOpen ? 'open' : ''}`}
+                role="button"
+                tabIndex={0}
+                aria-label="Interactive animated book preview"
+                onClick={() => setBookOpen((o) => !o)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setBookOpen((o) => !o);
+                  }
+                }}
+              >
+                <div className="bk-back" />
+                <div className="bk-base">
+                  <div className="bk-page-lines">
+                    <span className="bk-ch" />
+                    <i /><i /><i /><i /><i className="short" />
+                  </div>
+                </div>
 
-                {/* Architectural window arch */}
-                <path d="M52 156C52 85.3 109.3 28 180 28C250.7 28 308 85.3 308 156V294C308 305 299 314 288 314H72C61 314 52 305 52 294V156Z" fill="url(#archBg)" stroke="#C59B49" strokeOpacity="0.45" strokeWidth="1.5" />
-                <path d="M66 158C66 95 117 44 180 44C243 44 294 95 294 158V286C294 293.7 287.7 300 280 300H80C72.3 300 66 293.7 66 286V158Z" stroke="#FAF2E4" strokeWidth="1.5" />
+                {[1, 2, 3].map((n) => (
+                  <div key={n} className={`bk-leaf l${n}`}>
+                    <div className="leaf-face leaf-front">
+                      <div className="bk-page-lines">
+                        <span className="bk-ch" />
+                        <i /><i /><i /><i /><i className="short" />
+                      </div>
+                    </div>
+                    <div className="leaf-face leaf-back">
+                      <div className="bk-page-lines">
+                        <i /><i /><i /><i /><i className="short" />
+                      </div>
+                    </div>
+                  </div>
+                ))}
 
-                {/* Sun orb & warm light beam */}
-                <circle cx="256" cy="78" r="28" fill="url(#goldOrb)" />
-                <polygon points="242,98 278,94 176,275 88,248" fill="url(#sunBeam)" />
-
-                {/* Subtle botanical stem behind book */}
-                <path d="M126 178C124 142 135 110 156 84" stroke="#8C6642" strokeOpacity="0.42" strokeWidth="2" strokeLinecap="round" />
-                <ellipse cx="144" cy="112" rx="14" ry="6" transform="rotate(-32 144 112)" fill="#C59B49" fillOpacity="0.42" />
-                <ellipse cx="127" cy="136" rx="13" ry="5.5" transform="rotate(24 127 136)" fill="#8C6642" fillOpacity="0.28" />
-                <ellipse cx="146" cy="148" rx="12" ry="5" transform="rotate(-24 146 148)" fill="#C59B49" fillOpacity="0.34" />
-
-                {/* Ground shadow */}
-                <ellipse cx="180" cy="276" rx="116" ry="12" fill="#543825" fillOpacity="0.14" />
-
-                {/* Open book base (mahogany hardcover) */}
-                <path d="M62 214C62 208.5 66.5 204 72 204H172L180 212L188 204H288C293.5 204 298 208.5 298 214V268C298 273.5 293.5 278 288 278H190C184.5 278 180 281 180 281C180 281 175.5 278 170 278H72C66.5 278 62 273.5 62 268V214Z" fill="url(#coverGrad)" />
-
-                {/* Left & right open pages */}
-                <path d="M74 190C108 183 148 187 179 204V268C148 254 108 252 74 260V190Z" fill="#FAF2E1" stroke="#D7C098" strokeWidth="1.2" />
-                <path d="M286 190C252 183 212 187 181 204V268C212 254 252 252 286 260V190Z" fill="#F3E5CA" stroke="#D7C098" strokeWidth="1.2" />
-                <path d="M74 260C108 252 148 254 179 268H74V260Z" fill="#E6D2AE" />
-                <path d="M286 260C252 252 212 254 181 268H286V260Z" fill="#DEC79F" />
-
-                {/* Page text lines */}
-                <path d="M90 206C116 202 144 204 166 214" stroke="#B69468" strokeWidth="3" strokeLinecap="round" />
-                <path d="M90 220C116 216 144 218 166 227" stroke="#D2BA94" strokeWidth="2.5" strokeLinecap="round" />
-                <path d="M90 233C116 229 144 231 166 240" stroke="#D2BA94" strokeWidth="2.5" strokeLinecap="round" />
-                <path d="M90 246C112 243 132 244 150 250" stroke="#D2BA94" strokeWidth="2.5" strokeLinecap="round" />
-
-                <path d="M194 214C216 204 244 202 270 206" stroke="#B69468" strokeWidth="3" strokeLinecap="round" />
-                <path d="M194 227C216 218 244 216 270 220" stroke="#CDB38A" strokeWidth="2.5" strokeLinecap="round" />
-                <path d="M194 240C216 231 244 229 270 233" stroke="#CDB38A" strokeWidth="2.5" strokeLinecap="round" />
-
-                {/* Gold ribbon bookmark */}
-                <path d="M181 204L194 202V292L187.5 284L181 292V204Z" fill="#C59B49" />
-              </svg>
+                <div className="bk-cover">
+                  <div className="bk-cover-front">
+                    <span className="bk-spine" />
+                    <span className="bk-gold-frame" />
+                    <svg className="bk-crest" viewBox="0 0 64 64" fill="none">
+                      <circle cx="32" cy="32" r="22" stroke="currentColor" strokeWidth="1.4" strokeOpacity=".6" />
+                      <path d="M18 23h10a4 4 0 0 1 4 4v16a3 3 0 0 0-3-3H18V23Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+                      <path d="M46 23H36a4 4 0 0 0-4 4v16a3 3 0 0 1 3-3h11V23Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+                    </svg>
+                    <span className="bk-ribbon" />
+                  </div>
+                  <div className="bk-cover-inside" />
+                </div>
+              </div>
             </div>
           </div>
         </div>
