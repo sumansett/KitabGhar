@@ -101,16 +101,11 @@ export default function HomePage() {
                 }}
               >
                 <div className="bk-whole">
-                  <div className="bk-back">
-                    <div className="bk-back-inside">
-                      <div className="bk-page-lines">
-                        <span className="bk-ch" />
-                        <i /><i /><i /><i /><i className="short" />
-                      </div>
-                    </div>
-                    <div className="bk-back-outer">
-                      <span className="bk-spine" />
-                      <span className="bk-gold-frame" />
+                  <div className="bk-back" />
+                  <div className="bk-base">
+                    <div className="bk-page-lines">
+                      <span className="bk-ch" />
+                      <i /><i /><i /><i /><i className="short" />
                     </div>
                   </div>
 
@@ -141,7 +136,14 @@ export default function HomePage() {
                       </svg>
                       <span className="bk-ribbon" />
                     </div>
-                    <div className="bk-cover-inside" />
+                    <div className="bk-cover-inside">
+                      <div className="bk-endpaper">
+                        <div className="bk-page-lines">
+                          <span className="bk-ch" />
+                          <i /><i /><i /><i className="short" />
+                        </div>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
