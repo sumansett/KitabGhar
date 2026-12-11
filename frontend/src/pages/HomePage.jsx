@@ -60,7 +60,7 @@ export default function HomePage() {
 
   useEffect(() => {
     if (!bookOpen) return undefined;
-    const timer = setTimeout(() => setBookOpen(false), 1900);
+    const timer = setTimeout(() => setBookOpen(false), 2800);
     return () => clearTimeout(timer);
   }, [bookOpen]);
 

@@ -166,6 +166,7 @@ img { max-width: 100%; }
 }
 .hero-book-3d.open {
   transform: translateX(48%);
+  transition: transform 1.6s cubic-bezier(.22, 1, .36, 1);
 }
 .bk-back,
 .bk-base,
@@ -285,6 +286,7 @@ img { max-width: 100%; }
 
 .hero-book-3d.open .bk-cover {
   transform: translateZ(8px) rotateY(-166deg);
+  transition: transform 1.6s cubic-bezier(.22, 1, .36, 1);
 }
 @keyframes heroFadeUp {
   from { opacity: 0; transform: translateY(14px); }
