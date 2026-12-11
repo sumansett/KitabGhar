@@ -10,7 +10,12 @@ const PALETTES = [
   ['#EADFF0', '#7C5C94'],
 ];
 
+const REPLACED_COVERS = {
+  '/uploads/covers/1796968901070-47bb61543866.png': '/covers/the-sky-ride.svg',
+};
+
 const TITLE_COVERS = {
+  'the sky ride': '/covers/the-sky-ride.svg',
   "the lantern keeper's daughter": '/covers/lantern-keepers-daughter.jpg',
   'monsoon letters': '/covers/monsoon-letters.jpg',
   'a short atlas of quiet places': '/covers/short-atlas-quiet-places.jpg',
@@ -48,11 +53,12 @@ export default function BookCover({ book, size = 'md' }) {
   const key = (book.title || '').trim().toLowerCase();
   const catKey = (book.category || '').trim().toLowerCase();
   const presetSrc = TITLE_COVERS[key] || CATEGORY_COVERS[catKey];
+  const rawCover = REPLACED_COVERS[book.coverUrl] || book.coverUrl;
 
-  const uploadedSrc = book.coverUrl
-    ? book.coverUrl.startsWith('http') || book.coverUrl.startsWith('data:') || book.coverUrl.startsWith('/covers/')
-      ? book.coverUrl
-      : `${FILES_URL}${book.coverUrl}`
+  const uploadedSrc = rawCover
+    ? rawCover.startsWith('http') || rawCover.startsWith('data:') || rawCover.startsWith('/covers/')
+      ? rawCover
+      : `${FILES_URL}${rawCover}`
     : '';
 
   const src = !imgError && uploadedSrc ? uploadedSrc : presetSrc;
