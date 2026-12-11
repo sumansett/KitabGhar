@@ -40,6 +40,7 @@ export default function AdminLayout() {
       <div className="content">
         <header className="topbar">
           <button className="menu-btn" onClick={() => setOpen(true)} aria-label="Open menu"><Menu size={20} /></button>
+          <span className="topbar-brand"><BookOpen size={17} /> KitabGhar <em>Admin</em></span>
         </header>
         <main className="main"><Outlet /></main>
       </div>

@@ -79,19 +79,10 @@ export default function HomePage() {
               </p>
             )}
           </div>
-          <div className="hero-art" aria-hidden="true">
-            <svg viewBox="0 0 320 260" width="100%" role="img">
-              <ellipse cx="160" cy="236" rx="130" ry="12" fill="#E7DCC8" />
-              <rect x="40" y="170" width="240" height="46" rx="6" fill="#5E8C7B" />
-              <rect x="40" y="170" width="240" height="8" rx="4" fill="#79A596" />
-              <rect x="60" y="124" width="210" height="44" rx="6" fill="#D9A05B" />
-              <rect x="60" y="124" width="210" height="8" rx="4" fill="#E7BB80" />
-              <rect x="48" y="80" width="200" height="42" rx="6" fill="#C97B6B" />
-              <rect x="48" y="80" width="200" height="8" rx="4" fill="#DA9A8C" />
-              <rect x="70" y="40" width="170" height="38" rx="6" fill="#6E86B8" />
-              <rect x="70" y="40" width="170" height="8" rx="4" fill="#8FA3CC" />
-              <circle cx="262" cy="52" r="22" fill="#F4D58D" opacity=".8" />
-            </svg>
+          <div className="hero-art">
+            <div className="hero-frame">
+              <img src="/hero-books.jpg" alt="Sunlit desk with an open book, stacked books, tea mug, and e-reader" />
+            </div>
           </div>
         </div>
       </section>
