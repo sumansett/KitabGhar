@@ -4,6 +4,7 @@ import Order from '../models/Order.js';
 import AuditLog from '../models/AuditLog.js';
 import { asyncHandler, escapeRegex, notify } from '../utils/helpers.js';
 import { removeFile, removeCover } from '../middleware/upload.js';
+import { deleteFromGridFS } from '../utils/gridfs.js';
 import Review from '../models/Review.js';
 import Progress from '../models/Progress.js';
 import Payout from '../models/Payout.js';
@@ -153,7 +154,7 @@ export const setBookStatus = asyncHandler(async (req, res) => {
   if (!book) return res.status(404).json({ message: 'Book not found.' });
   notify(
     book.publisher,
-    status === 'approved' ? 'Your book is live 🎉' : `Your book was ${status}`,
+    status === 'approved' ? 'Your book is live' : `Your book was ${status}`,
     `"${book.title}" is now ${status}.`,
     status === 'approved' ? 'success' : 'warning',
     status === 'approved' ? `/book/${book._id}` : ''
@@ -172,9 +173,10 @@ export const toggleFeatured = asyncHandler(async (req, res) => {
 });
 
 export const removeBook = asyncHandler(async (req, res) => {
-  const book = await Book.findById(req.params.id).select('+filePath');
+  const book = await Book.findById(req.params.id).select('+filePath +fileId');
   if (!book) return res.status(404).json({ message: 'Book not found.' });
   removeFile(book.filePath);
+  await deleteFromGridFS(book.fileId);
   removeCover(book.coverUrl);
   await Promise.all([Book.deleteOne({ _id: book._id }), Review.deleteMany({ book: book._id }), Progress.deleteMany({ book: book._id })]);
   log(req.user, 'book.delete', book.title);

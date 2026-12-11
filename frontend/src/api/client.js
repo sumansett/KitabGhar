@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 export const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
-export const FILES_URL = import.meta.env.VITE_FILES_URL || 'http://localhost:5000';
+export const FILES_URL = import.meta.env.VITE_FILES_URL || API_URL.replace(/\/api\/?$/, '');
 export const APP_NAME = import.meta.env.VITE_APP_NAME || 'KitabGhar';
 export const CURRENCY = import.meta.env.VITE_CURRENCY || '₹';
 export const TOKEN_KEY = 'kg_token';

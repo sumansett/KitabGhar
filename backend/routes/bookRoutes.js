@@ -14,6 +14,7 @@ router.get('/mine', protect, authorize('author', 'admin'), books.myBooks);
 router.get('/mine/payouts', protect, authorize('author', 'admin'), books.myPayouts);
 // Author / admin upload & manage
 router.post('/', protect, authorize('author', 'admin'), uploadBookFiles, books.createBook);
+router.get('/:id/cover', books.getBookCover);
 router.get('/:id', optionalAuth, books.getBook);
 router.put('/:id', protect, authorize('author', 'admin'), uploadBookFiles, books.updateBook);
 router.delete('/:id', protect, authorize('author', 'admin'), books.deleteBook);

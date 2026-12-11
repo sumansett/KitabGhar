@@ -19,8 +19,11 @@ const bookSchema = new mongoose.Schema(
     format: { type: String, enum: ['EPUB', 'PDF', 'MOBI', 'TEXT'], default: 'TEXT' },
     price: { type: Number, default: 0, min: 0 },
     coverUrl: { type: String, default: '' },
+    coverData: { type: Buffer, select: false },
+    coverType: { type: String, default: '', select: false },
     // Private - never sent in public responses (select:false)
     filePath: { type: String, select: false },
+    fileId: { type: mongoose.Schema.Types.ObjectId, select: false },
     fileName: { type: String, default: '' },
     chapters: { type: [chapterSchema], select: false, default: [] },
     status: { type: String, enum: ['pending', 'approved', 'rejected'], default: 'pending' },

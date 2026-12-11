@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { FILES_URL } from '../api/client.js';
 
 const PALETTES = [
@@ -11,12 +12,21 @@ const PALETTES = [
 
 const hash = (s = '') => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
 
-// Uses the uploaded cover when there is one, otherwise draws a pretty typographic cover.
+// Uses the uploaded cover when available, falling back cleanly to a typographic cover if missing.
 export default function BookCover({ book, size = 'md' }) {
-  if (book.coverUrl) {
+  const [imgError, setImgError] = useState(false);
+
+  useEffect(() => {
+    setImgError(false);
+  }, [book.coverUrl]);
+
+  if (book.coverUrl && !imgError) {
+    const src = book.coverUrl.startsWith('http') || book.coverUrl.startsWith('data:')
+      ? book.coverUrl
+      : `${FILES_URL}${book.coverUrl}`;
     return (
       <div className={`cover cover-${size}`}>
-        <img src={`${FILES_URL}${book.coverUrl}`} alt={`Cover of ${book.title}`} loading="lazy" />
+        <img src={src} alt={`Cover of ${book.title}`} loading="lazy" onError={() => setImgError(true)} />
       </div>
     );
   }

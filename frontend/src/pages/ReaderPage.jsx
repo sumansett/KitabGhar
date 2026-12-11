@@ -36,7 +36,9 @@ export default function ReaderPage() {
         percentRef.current = r.data.progress.percent || 0;
         // File-only books (e.g. PDF): fetch securely as a blob
         if (!r.data.chapters.length && r.data.book.hasFile) {
-          api.get(`/books/${id}/download`, { responseType: 'blob' }).then((f) => setFileUrl(URL.createObjectURL(f.data)));
+          api.get(`/books/${id}/download`, { responseType: 'blob' })
+            .then((f) => setFileUrl(URL.createObjectURL(f.data)))
+            .catch(() => {});
         }
       })
       .catch((e) => setError(errMsg(e)));

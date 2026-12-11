@@ -17,6 +17,7 @@ import {
   parseChapters,
 } from '../utils/helpers.js';
 import { removeFile, removeCover } from '../middleware/upload.js';
+import { uploadToGridFS, deleteFromGridFS, streamFromGridFS } from '../utils/gridfs.js';
 
 const SORTS = {
   newest: { createdAt: -1 },
@@ -178,26 +179,43 @@ export const createBook = asyncHandler(async (req, res) => {
     return res.status(400).json({ message: 'Upload a book file (EPUB/PDF/MOBI/TXT) or paste the book text.' });
   }
 
-  const book = await Book.create({
+  const coverData = cover ? fs.readFileSync(cover.path) : undefined;
+  const coverType = cover ? cover.mimetype || 'image/png' : '';
+  if (cover) removeFile(cover.path);
+
+  let fileId;
+  if (file) {
+    fileId = await uploadToGridFS(file.path, file.originalname, file.mimetype);
+    removeFile(file.path);
+  }
+
+  const book = new Book({
     ...fields,
     publisher: req.user._id,
-    coverUrl: cover ? `/uploads/covers/${cover.filename}` : '',
-    filePath: file ? file.path : undefined,
+    coverData,
+    coverType,
+    fileId,
     fileName: file ? file.originalname : '',
     format: file ? formatFromFile(file.originalname) : 'TEXT',
     chapters,
     status: req.user.role === 'admin' ? 'approved' : 'pending',
   });
+  if (coverData) book.coverUrl = `/api/books/${book._id}/cover`;
+  await book.save();
 
   if (book.status === 'pending') {
     const admins = await User.find({ role: 'admin' }).select('_id');
     notifyMany(admins.map((a) => a._id), 'New book awaiting review', `"${book.title}" by ${book.author}`, 'info');
   }
-  res.status(201).json({ book });
+  const obj = book.toObject();
+  delete obj.coverData;
+  delete obj.coverType;
+  delete obj.fileId;
+  res.status(201).json({ book: obj });
 });
 
 export const updateBook = asyncHandler(async (req, res) => {
-  const book = await Book.findById(req.params.id).select('+filePath');
+  const book = await Book.findById(req.params.id).select('+filePath +fileId');
   if (!book) return res.status(404).json({ message: 'Book not found.' });
   if (req.user.role !== 'admin' && String(book.publisher) !== String(req.user._id)) {
     return res.status(403).json({ message: 'You can only edit your own books.' });
@@ -208,32 +226,43 @@ export const updateBook = asyncHandler(async (req, res) => {
   const file = req.files?.file?.[0];
   if (cover) {
     removeCover(book.coverUrl);
-    book.coverUrl = `/uploads/covers/${cover.filename}`;
+    book.coverData = fs.readFileSync(cover.path);
+    book.coverType = cover.mimetype || 'image/png';
+    book.coverUrl = `/api/books/${book._id}/cover`;
+    removeFile(cover.path);
   }
   if (file) {
     removeFile(book.filePath);
-    book.filePath = file.path;
-    book.fileName = file.originalname;
-    book.format = formatFromFile(file.originalname);
+    await deleteFromGridFS(book.fileId);
     if (!req.body.textContent?.trim() && path.extname(file.originalname).toLowerCase() === '.txt') {
       book.chapters = parseChapters(fs.readFileSync(file.path, 'utf8'));
     }
+    book.fileId = await uploadToGridFS(file.path, file.originalname, file.mimetype);
+    book.filePath = undefined;
+    book.fileName = file.originalname;
+    book.format = formatFromFile(file.originalname);
+    removeFile(file.path);
   }
   if (typeof req.body.textContent === 'string' && req.body.textContent.trim()) {
     book.chapters = parseChapters(req.body.textContent);
     if (!file && !book.fileName) book.format = 'TEXT';
   }
   await book.save();
-  res.json({ book });
+  const obj = book.toObject();
+  delete obj.coverData;
+  delete obj.coverType;
+  delete obj.fileId;
+  res.json({ book: obj });
 });
 
 export const deleteBook = asyncHandler(async (req, res) => {
-  const book = await Book.findById(req.params.id).select('+filePath');
+  const book = await Book.findById(req.params.id).select('+filePath +fileId');
   if (!book) return res.status(404).json({ message: 'Book not found.' });
   if (req.user.role !== 'admin' && String(book.publisher) !== String(req.user._id)) {
     return res.status(403).json({ message: 'You can only delete your own books.' });
   }
   removeFile(book.filePath);
+  await deleteFromGridFS(book.fileId);
   removeCover(book.coverUrl);
   await Promise.all([
     Book.deleteOne({ _id: book._id }),
@@ -241,6 +270,14 @@ export const deleteBook = asyncHandler(async (req, res) => {
     Progress.deleteMany({ book: book._id }),
   ]);
   res.json({ message: 'Book deleted.' });
+});
+
+export const getBookCover = asyncHandler(async (req, res) => {
+  const book = await Book.findById(req.params.id).select('+coverData +coverType');
+  if (!book || !book.coverData) return res.status(404).json({ message: 'Cover not found.' });
+  res.setHeader('Content-Type', book.coverType || 'image/png');
+  res.setHeader('Cache-Control', 'public, max-age=86400');
+  res.send(book.coverData);
 });
 
 // Reader payload (text chapters + saved progress)
@@ -269,10 +306,16 @@ export const readBook = asyncHandler(async (req, res) => {
 
 // Protected file download (files are NOT publicly served)
 export const downloadBook = asyncHandler(async (req, res) => {
-  const book = await Book.findById(req.params.id).select('+filePath +chapters');
+  const book = await Book.findById(req.params.id).select('+filePath +fileId +chapters');
   if (!book) return res.status(404).json({ message: 'Book not found.' });
   if (!(await canAccessBook(req.user, book))) {
     return res.status(403).json({ message: 'Buy this book to download it.' });
+  }
+  if (book.fileId) {
+    const filename = book.fileName || `${book.title || 'book'}.${(book.format || 'pdf').toLowerCase()}`;
+    res.setHeader('Content-Disposition', `attachment; filename="${filename.replace(/"/g, '')}"`);
+    if (book.format === 'PDF') res.setHeader('Content-Type', 'application/pdf');
+    return streamFromGridFS(book.fileId, res);
   }
   if (book.filePath && fs.existsSync(book.filePath)) {
     return res.download(book.filePath, book.fileName || path.basename(book.filePath));
