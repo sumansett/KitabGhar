@@ -8,12 +8,6 @@ import BookCard from '../components/BookCard.jsx';
 
 function Shelf({ title, subtitle, books, to }) {
   if (!books.length) return null;
-  useEffect(() => {
-    if (!bookOpen) return undefined;
-    const timer = setTimeout(() => setBookOpen(false), 3600);
-    return () => clearTimeout(timer);
-  }, [bookOpen]);
-
   return (
     <section className="section">
       <div className="section-head">
