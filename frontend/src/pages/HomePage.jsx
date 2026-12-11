@@ -8,6 +8,12 @@ import BookCard from '../components/BookCard.jsx';
 
 function Shelf({ title, subtitle, books, to }) {
   if (!books.length) return null;
+  useEffect(() => {
+    if (!bookOpen) return undefined;
+    const timer = setTimeout(() => setBookOpen(false), 3600);
+    return () => clearTimeout(timer);
+  }, [bookOpen]);
+
   return (
     <section className="section">
       <div className="section-head">
@@ -58,6 +64,12 @@ export default function HomePage() {
     else setRecs([]);
   }, [user]);
 
+  useEffect(() => {
+    if (!bookOpen) return undefined;
+    const timer = setTimeout(() => setBookOpen(false), 3600);
+    return () => clearTimeout(timer);
+  }, [bookOpen]);
+
   return (
     <>
       <section className="hero">
@@ -91,7 +103,8 @@ export default function HomePage() {
                 className={`hero-book-3d ${bookOpen ? 'open' : ''}`}
                 role="button"
                 tabIndex={0}
-                aria-label="Interactive animated book preview"
+                aria-label="Interactive book preview"
+                onMouseEnter={() => { if (!bookOpen) setBookOpen(true); }}
                 onClick={() => setBookOpen((o) => !o)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
@@ -102,27 +115,15 @@ export default function HomePage() {
               >
                 <div className="bk-back" />
                 <div className="bk-base">
-                  <div className="bk-page-lines">
-                    <span className="bk-ch" />
-                    <i /><i /><i /><i /><i className="short" />
+                  <div className="bk-story">
+                    <span className="bk-story-ornament">KitabGhar</span>
+                    <p>
+                      Some stories stay beside you long after the cover closes, waiting patiently
+                      to be opened again.
+                    </p>
+                    <span className="bk-story-num">2</span>
                   </div>
                 </div>
-
-                {[1, 2, 3].map((n) => (
-                  <div key={n} className={`bk-leaf l${n}`}>
-                    <div className="leaf-face leaf-front">
-                      <div className="bk-page-lines">
-                        <span className="bk-ch" />
-                        <i /><i /><i /><i /><i className="short" />
-                      </div>
-                    </div>
-                    <div className="leaf-face leaf-back">
-                      <div className="bk-page-lines">
-                        <i /><i /><i /><i /><i className="short" />
-                      </div>
-                    </div>
-                  </div>
-                ))}
 
                 <div className="bk-cover">
                   <div className="bk-cover-front">
@@ -137,9 +138,13 @@ export default function HomePage() {
                   </div>
                   <div className="bk-cover-inside">
                     <div className="bk-endpaper">
-                      <div className="bk-page-lines">
-                        <span className="bk-ch" />
-                        <i /><i /><i /><i className="short" />
+                      <div className="bk-story">
+                        <span className="bk-story-ch">Chapter I</span>
+                        <p>
+                          Under the warm brass lamp, each quiet page opened into a world of
+                          faraway lanterns and gentle rain.
+                        </p>
+                        <span className="bk-story-num">1</span>
                       </div>
                     </div>
                   </div>
