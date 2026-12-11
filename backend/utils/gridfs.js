@@ -25,10 +25,31 @@ export async function deleteFromGridFS(fileId) {
   }
 }
 
-export function streamFromGridFS(fileId, res) {
-  const stream = getBucket().openDownloadStream(fileId);
-  stream.on('error', () => {
-    if (!res.headersSent) res.status(404).json({ message: 'File is missing on the server.' });
-  });
-  stream.pipe(res);
+export async function existsInGridFS(fileId) {
+  if (!fileId) return false;
+  try {
+    const files = await getBucket().find({ _id: fileId }).limit(1).toArray();
+    return files.length > 0;
+  } catch {
+    return false;
+  }
+}
+
+export async function streamFromGridFS(fileId, res) {
+  try {
+    const files = await getBucket().find({ _id: fileId }).limit(1).toArray();
+    if (!files.length) {
+      if (!res.headersSent) res.status(404).json({ message: 'File is missing on the server.' });
+      return;
+    }
+    if (files[0].length) res.setHeader('Content-Length', String(files[0].length));
+    res.setHeader('Cache-Control', 'private, max-age=300');
+    const stream = getBucket().openDownloadStream(fileId);
+    stream.on('error', () => {
+      if (!res.headersSent) res.status(404).json({ message: 'File is missing on the server.' });
+    });
+    stream.pipe(res);
+  } catch {
+    if (!res.headersSent) res.status(500).json({ message: 'Failed to read book file.' });
+  }
 }

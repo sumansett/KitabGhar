@@ -17,7 +17,7 @@ import {
   parseChapters,
 } from '../utils/helpers.js';
 import { removeFile, removeCover } from '../middleware/upload.js';
-import { uploadToGridFS, deleteFromGridFS, streamFromGridFS } from '../utils/gridfs.js';
+import { uploadToGridFS, deleteFromGridFS, existsInGridFS, streamFromGridFS } from '../utils/gridfs.js';
 
 const SORTS = {
   newest: { createdAt: -1 },
@@ -282,11 +282,15 @@ export const getBookCover = asyncHandler(async (req, res) => {
 
 // Reader payload (text chapters + saved progress)
 export const readBook = asyncHandler(async (req, res) => {
-  const book = await Book.findById(req.params.id).select('+chapters');
+  const book = await Book.findById(req.params.id).select('+chapters +filePath +fileId');
   if (!book) return res.status(404).json({ message: 'Book not found.' });
   if (!(await canAccessBook(req.user, book))) {
     return res.status(403).json({ message: 'Buy this book to read the full text.' });
   }
+  const fileAvailable = Boolean(
+    (book.fileId && (await existsInGridFS(book.fileId))) ||
+    (book.filePath && fs.existsSync(book.filePath))
+  );
   const progress = await Progress.findOne({ user: req.user._id, book: book._id });
   res.json({
     book: {
@@ -294,9 +298,10 @@ export const readBook = asyncHandler(async (req, res) => {
       title: book.title,
       author: book.author,
       format: book.format,
-      hasFile: !!book.fileName,
+      hasFile: fileAvailable,
+      fileMissing: Boolean(book.fileName && !fileAvailable),
       fileName: book.fileName,
-      canDownload: !!(book.fileName || (book.chapters && book.chapters.length)),
+      canDownload: Boolean(fileAvailable || (book.chapters && book.chapters.length)),
       downloadExt: book.fileName ? (path.extname(book.fileName).slice(1).toUpperCase() || book.format) : 'TXT',
     },
     chapters: book.chapters || [],
@@ -313,7 +318,8 @@ export const downloadBook = asyncHandler(async (req, res) => {
   }
   if (book.fileId) {
     const filename = book.fileName || `${book.title || 'book'}.${(book.format || 'pdf').toLowerCase()}`;
-    res.setHeader('Content-Disposition', `attachment; filename="${filename.replace(/"/g, '')}"`);
+    const disposition = req.query.inline === '1' ? 'inline' : 'attachment';
+    res.setHeader('Content-Disposition', `${disposition}; filename="${filename.replace(/"/g, '')}"`);
     if (book.format === 'PDF') res.setHeader('Content-Type', 'application/pdf');
     return streamFromGridFS(book.fileId, res);
   }

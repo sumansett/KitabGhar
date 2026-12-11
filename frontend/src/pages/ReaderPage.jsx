@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, Bookmark, Download, List, NotebookPen, Volume2, X } from 'lucide-react';
+import { ArrowLeft, Bookmark, Download, ExternalLink, List, NotebookPen, Volume2, X } from 'lucide-react';
 import api, { errMsg } from '../api/client.js';
 import { useToast } from '../context/ToastContext.jsx';
 
@@ -8,6 +8,17 @@ const SETTINGS_KEY = 'kg_reader_settings';
 const defaults = { theme: 'paper', size: 19, font: 'serif' };
 const loadSettings = () => {
   try { return { ...defaults, ...JSON.parse(localStorage.getItem(SETTINGS_KEY)) }; } catch { return defaults; }
+};
+
+const blobErrMsg = async (e) => {
+  if (e?.response?.data instanceof Blob) {
+    try {
+      const txt = await e.response.data.text();
+      const parsed = JSON.parse(txt);
+      if (parsed?.message) return parsed.message;
+    } catch { /* fallback */ }
+  }
+  return errMsg(e);
 };
 
 export default function ReaderPage() {
@@ -22,28 +33,58 @@ export default function ReaderPage() {
   const [noteText, setNoteText] = useState('');
   const [speaking, setSpeaking] = useState(false);
   const [fileUrl, setFileUrl] = useState('');
+  const [fileError, setFileError] = useState('');
+  const [fileProgress, setFileProgress] = useState(null);
   const bodyRef = useRef(null);
   const timer = useRef(null);
   const percentRef = useRef(0);
 
+  const loadPdfBlob = useCallback(async (bookInfo, signal) => {
+    setFileError('');
+    setFileProgress(0);
+    try {
+      const f = await api.get(`/books/${id}/download?inline=1`, {
+        responseType: 'blob',
+        signal,
+        onDownloadProgress: (evt) => {
+          if (evt.total) setFileProgress(Math.min(100, Math.round((evt.loaded / evt.total) * 100)));
+        },
+      });
+      const mime = bookInfo.format === 'PDF' ? 'application/pdf' : (f.data.type || 'application/octet-stream');
+      const blob = new Blob([f.data], { type: mime });
+      setFileUrl(URL.createObjectURL(blob));
+    } catch (e) {
+      if (e?.code === 'ERR_CANCELED') return;
+      setFileError(await blobErrMsg(e));
+    } finally {
+      setFileProgress(null);
+    }
+  }, [id]);
+
   /* ---- load ---- */
   useEffect(() => {
-    api.get(`/books/${id}/read`)
+    const ac = new AbortController();
+    setFileUrl('');
+    setFileError('');
+    api.get(`/books/${id}/read`, { signal: ac.signal })
       .then((r) => {
         setData(r.data);
         setProgress(r.data.progress);
         setChapter(Math.min(r.data.progress.position || 0, Math.max(0, r.data.chapters.length - 1)));
         percentRef.current = r.data.progress.percent || 0;
-        // File-only books (e.g. PDF): fetch securely as a blob
-        if (!r.data.chapters.length && r.data.book.hasFile) {
-          api.get(`/books/${id}/download`, { responseType: 'blob' })
-            .then((f) => setFileUrl(URL.createObjectURL(f.data)))
-            .catch(() => {});
+        // File-only PDF books: fetch securely as a blob with progress and error handling
+        if (!r.data.chapters.length && r.data.book.format === 'PDF' && r.data.book.hasFile) {
+          loadPdfBlob(r.data.book, ac.signal);
         }
       })
-      .catch((e) => setError(errMsg(e)));
-    return () => { window.speechSynthesis?.cancel(); };
-  }, [id]);
+      .catch((e) => {
+        if (e?.code !== 'ERR_CANCELED') setError(errMsg(e));
+      });
+    return () => {
+      ac.abort();
+      window.speechSynthesis?.cancel();
+    };
+  }, [id, loadPdfBlob]);
 
   useEffect(() => () => fileUrl && URL.revokeObjectURL(fileUrl), [fileUrl]);
   useEffect(() => { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch { /* ignore */ } }, [settings]);
@@ -149,6 +190,11 @@ export default function ReaderPage() {
               <Download size={18} />
             </button>
           )}
+          {fileUrl && (
+            <a className="reader-btn" href={fileUrl} target="_blank" rel="noopener noreferrer" title="Open PDF in new tab">
+              <ExternalLink size={18} />
+            </a>
+          )}
           <button className="reader-btn" onClick={() => setPanel(panel === 'settings' ? null : 'settings')} title="Appearance">Aa</button>
         </div>
       </div>
@@ -168,10 +214,29 @@ export default function ReaderPage() {
             </article>
           ) : data.book.format === 'PDF' && fileUrl ? (
             <iframe title="PDF reader" src={fileUrl} className="pdf-frame" />
+          ) : data.book.fileMissing ? (
+            <div className="center-pad reader-text">
+              <h2>{data.book.title}</h2>
+              <p className="muted">
+                The uploaded {data.book.format} file for this book is no longer available on the server.
+                Please re-upload the book file in Author Studio or Admin so it is saved in cloud storage.
+              </p>
+            </div>
           ) : data.book.hasFile ? (
             <div className="center-pad reader-text">
               <h2>{data.book.title}</h2>
-              <p className="muted">{data.book.format === 'PDF' ? 'Loading PDF…' : `${data.book.format} files open in your device's reading app.`}</p>
+              {fileError ? (
+                <>
+                  <p className="muted">{fileError}</p>
+                  <button className="btn btn-primary" onClick={() => loadPdfBlob(data.book)}>Retry loading PDF</button>
+                </>
+              ) : (
+                <p className="muted">
+                  {data.book.format === 'PDF'
+                    ? (fileProgress !== null && fileProgress > 0 ? `Loading PDF… ${fileProgress}%` : 'Loading PDF…')
+                    : `${data.book.format} files open in your device's reading app.`}
+                </p>
+              )}
               {data.book.format !== 'PDF' && <button className="btn btn-primary" onClick={downloadFile}><Download size={16} /> Download {data.book.format}</button>}
             </div>
           ) : (
