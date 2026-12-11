@@ -39,42 +39,44 @@ export default function Navbar() {
           {open ? <X size={20} /> : <Menu size={20} />}
         </button>
 
-        <nav className={`nav-links ${open ? 'open' : ''}`} onClick={() => setOpen(false)}>
-          <NavLink to="/" end className={link}>Home</NavLink>
-          <NavLink to="/browse" className={link}>Browse</NavLink>
-          {user && <NavLink to="/library" className={link}>My Library</NavLink>}
-          {user && (user.role === 'author' || user.role === 'admin') && <NavLink to="/author" className={link}>Author Studio</NavLink>}
-        </nav>
+        <div className="nav-right">
+          <nav className={`nav-links ${open ? 'open' : ''}`} onClick={() => setOpen(false)}>
+            <NavLink to="/" end className={link}>Home</NavLink>
+            <NavLink to="/browse" className={link}>Browse</NavLink>
+            {user && <NavLink to="/library" className={link}>My Library</NavLink>}
+            {user && (user.role === 'author' || user.role === 'admin') && <NavLink to="/author" className={link}>Author Studio</NavLink>}
+          </nav>
 
-        <div className={`nav-actions ${open ? 'open' : ''}`}>
-          {user ? (
-            <>
-              <Link to="/notifications" className="icon-btn" aria-label="Notifications" onClick={() => setOpen(false)}>
-                <Bell size={19} />{unread > 0 && <span className="dot">{unread > 9 ? '9+' : unread}</span>}
-              </Link>
-              <div className="user-menu" ref={menuRef}>
-                <button className="avatar" onClick={() => setMenu(!menu)} aria-label="Account menu">
-                  {user.name[0].toUpperCase()}
-                </button>
-                {menu && (
-                  <div className="dropdown" onClick={() => { setMenu(false); setOpen(false); }}>
-                    <div className="dropdown-head">
-                      <strong>{user.name}</strong>
-                      <span className="muted small">{user.email}</span>
+          <div className={`nav-actions ${open ? 'open' : ''}`}>
+            {user ? (
+              <>
+                <Link to="/notifications" className="icon-btn" aria-label="Notifications" onClick={() => setOpen(false)}>
+                  <Bell size={19} />{unread > 0 && <span className="dot">{unread > 9 ? '9+' : unread}</span>}
+                </Link>
+                <div className="user-menu" ref={menuRef}>
+                  <button className="avatar" onClick={() => setMenu(!menu)} aria-label="Account menu">
+                    {user.name[0].toUpperCase()}
+                  </button>
+                  {menu && (
+                    <div className="dropdown" onClick={() => { setMenu(false); setOpen(false); }}>
+                      <div className="dropdown-head">
+                        <strong>{user.name}</strong>
+                        <span className="muted small">{user.email}</span>
+                      </div>
+                      <Link to="/profile">Profile</Link>
+                      <Link to="/orders">Order history</Link>
+                      <button onClick={() => { logout(); navigate('/'); }}>Log out</button>
                     </div>
-                    <Link to="/profile">Profile</Link>
-                    <Link to="/orders">Order history</Link>
-                    <button onClick={() => { logout(); navigate('/'); }}>Log out</button>
-                  </div>
-                )}
-              </div>
-            </>
-          ) : (
-            <>
-              <Link to="/login" className="btn btn-ghost" onClick={() => setOpen(false)}>Log in</Link>
-              <Link to="/register" className="btn btn-primary" onClick={() => setOpen(false)}>Sign up</Link>
-            </>
-          )}
+                  )}
+                </div>
+              </>
+            ) : (
+              <>
+                <Link to="/login" className="btn btn-ghost" onClick={() => setOpen(false)}>Log in</Link>
+                <Link to="/register" className="btn btn-primary" onClick={() => setOpen(false)}>Sign up</Link>
+              </>
+            )}
+          </div>
         </div>
       </div>
     </header>
