@@ -20,7 +20,7 @@ export default function Footer() {
           <Link to="/register">Become an author</Link>
           <Link to="/library">My library</Link>
         </div>
-        <p className="muted small">© {new Date().getFullYear()} {APP_NAME}. Happy reading.</p>
+        <p className="muted small">Copyright © {new Date().getFullYear()}, All Rights Reserved.</p>
       </div>
     </footer>
   );
