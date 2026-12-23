@@ -11,11 +11,11 @@ built from the project SRS. Light, paper-inspired design made for readers.
 3.**Backend** : https://kitabghar-backend-wfli.onrender.com/
 
 ## Demo logins
-| Role   | Where                  | Email                    | Password     |
-|--------|------------------------|--------------------------|--------------|
-| Admin  | http://localhost:5174  | admin@kitabghar.com      | admin@123    |
-| Reader | http://localhost:5173  | sumansett4@gmail.com     | 123456       |
-| Author | http://localhost:5173  | meera@kitabghar.com      | Author@123   |
+| Role   | Email                    | Password     |
+|--------|--------------------------|--------------|
+| Admin  | admin@kitabghar.com      | admin@123    |
+| Reader | sumansett4@gmail.com     | 123456       |
+| Author | meera@kitabghar.com      | Author@123   |
 ```
 kitabghar/
 ├── .env                 ← ONE env file for everything (backend + frontend + admin)
