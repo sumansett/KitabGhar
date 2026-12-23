@@ -10,6 +10,12 @@ built from the project SRS. Light, paper-inspired design made for readers.
 
 3.**Backend** : https://kitabghar-backend-wfli.onrender.com/
 
+## Demo logins
+| Role   | Where                  | Email                    | Password     |
+|--------|------------------------|--------------------------|--------------|
+| Admin  | http://localhost:5174  | admin@kitabghar.com      | admin@123    |
+| Reader | http://localhost:5173  | sumansett4@gmail.com     | 123456       |
+| Author | http://localhost:5173  | meera@kitabghar.com      | Author@123   |
 ```
 kitabghar/
 ├── .env                 ← ONE env file for everything (backend + frontend + admin)
@@ -30,21 +36,12 @@ npm run dev             # starts API (5000), website (5173) and admin (5174) tog
 ```
 Prefer separate terminals? `cd backend && npm run dev`, `cd frontend && npm run dev`, `cd admin && npm run dev`.
 
-## 3. Demo logins (created by the seed script)
-| Role   | Where                  | Email                    | Password     |
-|--------|------------------------|--------------------------|--------------|
-| Admin  | http://localhost:5174  | admin@kitabghar.com      | admin@123  |
-| Reader | http://localhost:5173  | reader@kitabghar.com     | Reader@123   |
-| Author | http://localhost:5173  | meera@kitabghar.com      | Author@123   |
-
-Admin email/password come from `ADMIN_EMAIL` / `ADMIN_PASSWORD` in `.env`. **Change them and `JWT_SECRET` before going live.**
-
-## 4. The single `.env`
+## 3. The single `.env`
 All settings live in the root `.env` (a copy is in `.env.example`). The backend reads every key;
 Vite (frontend/admin) is pointed at the same file and only exposes keys starting with `VITE_` to the browser,
 so secrets such as `JWT_SECRET` never reach the browser. Change a port there and everything follows.
 
-## 5. Features (mapped to the SRS)
+## 4. Features (mapped to the SRS)
 **Readers / customers** — register & login (JWT, role-based) · search, filter, sort & pagination · book detail with free preview ·
 simulated checkout · personal library with reading progress & sync across devices · built-in reader (themes, font size/type,
 chapters, bookmarks, notes, text-to-speech, PDF viewer) · ratings & reviews (verified owners) · recommendations ·
@@ -60,11 +57,11 @@ books · add books · manage users (role, enable/disable, delete) · all orders 
 Helmet headers, CORS limited to the two front-end origins, upload type/size limits, book files are **not** public
 (served only through an authenticated route to owners).
 
-## 6. API quick reference
+## 5. API quick reference
 `POST /api/auth/register|login|admin-login` · `GET /api/books` · `GET /api/books/:id` · `POST /api/orders` ·
 `GET /api/library` · `PUT /api/library/:bookId/progress` · `GET /api/admin/stats` … see `backend/routes/index.js`.
 
-## 7. Notes & next steps
+## 6. Notes & next steps
 * Payment is **simulated** (`commerceController.createOrder`) — plug in Razorpay/Stripe there.
 * Uploaded files live in `backend/uploads/` (covers public, book files private). For production use S3 + a CDN.
 * A full "which file does what" map is in FILE_GUIDE.md.
